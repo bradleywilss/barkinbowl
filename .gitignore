@@ -1,2 +1,3 @@
 .DS_Store
-src/Photoshoot Agustus 2026/
+# Raw photoshoot albums (optimised copies live in src/img/)
+src/Photoshoot*/

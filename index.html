@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <meta name="description" content="Bark in Bowl — freshly cooked, human-grade dog food in Indonesia. 70% real meat, zero preservatives. Salmon, Wild Boar, Rabbit, Chicken & Beef recipes, ordered via WhatsApp."/>
+  <meta name="description" content="Bark in Bowl — freshly cooked, human-grade dog food in Indonesia. 70% real meat, zero preservatives. Salmon, Wild Boar, Rabbit, Chicken, Beef, Lamb & Pork recipes, ordered via WhatsApp."/>
   <meta name="theme-color" content="#1F4A3A"/>
   <meta property="og:title" content="barkinbowl.id – Real Food. Real Love."/>
   <meta property="og:description" content="Freshly cooked, human-grade dog food. 70% real meat, zero preservatives — from our dog's bowl to yours."/>
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,400..700;1,400..600&family=Figtree:ital,wght@0,400..700;1,400..500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="index.css?v=20261028f">
+  <link rel="stylesheet" href="index.css?v=20261130l">
   <link rel="icon" href="src/favicon-32.png?v=20260917" sizes="32x32" type="image/png">
   <link rel="icon" href="src/favicon-96.png?v=20260917" sizes="96x96" type="image/png">
   <link rel="apple-touch-icon" href="src/apple-touch-icon.png?v=20260917">
@@ -30,6 +30,8 @@
   <symbol id="i-left" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-paw" viewBox="0 0 24 24"><g fill="currentColor"><ellipse cx="12" cy="16.2" rx="5.3" ry="4.3"/><ellipse cx="5.6" cy="10.3" rx="2.1" ry="2.8"/><ellipse cx="10.3" cy="6.4" rx="2" ry="2.6"/><ellipse cx="15" cy="6.5" rx="2" ry="2.6"/><ellipse cx="18.6" cy="10.5" rx="2" ry="2.6"/></g></symbol>
   <symbol id="i-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="4" y1="7" x2="20" y2="17"/><line x1="20" y1="7" x2="4" y2="17"/><path d="M12 2l-2.3 2.3M12 2l2.3 2.3"/><path d="M12 22l-2.3-2.3M12 22l2.3-2.3"/></g></symbol>
@@ -57,7 +59,7 @@
     <div class="nav-actions">
       <a class="btn btn-wa btn-sm nav-cta" href="https://wa.me/6285110550168?text=Hi!%20I'd%20like%20to%20place%20an%20order%20from%20barkinbowl.id" target="_blank" rel="noopener">
         <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
-        <span class="nav-cta-long">Order via WhatsApp</span><span class="nav-cta-short">Order</span>
+        <span class="nav-cta-long">Order via WhatsApp</span><span class="nav-cta-short">Order</span><span class="cart-count num" hidden></span>
       </a>
       <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-sheet">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 6h20M2 12h20M2 18h20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -133,6 +135,8 @@
       <p class="sec-sub">Every batch is freshly prepared — 70% premium protein, 30% superfoods &amp; special supplements. Tap a recipe to learn more.</p>
     </div>
 
+    <a class="new-banner" href="#new"><span class="tag tag-new">New</span><span class="new-banner-text">Lamb &amp; Pork just landed. <span class="new-banner-sub">Meet the two new recipes</span></span><span class="arr-circle" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span></a>
+
     <div class="recipe-chips" role="group" aria-label="Jump to recipe">
       <button type="button" class="chip" data-go="0" aria-current="true" aria-label="Rabbit Recipe"><span class="chip-dot" style="--acc:var(--acc-rabbit)"></span>Rabbit</button>
       <button type="button" class="chip" data-go="1" aria-label="Salmon Recipe"><span class="chip-dot" style="--acc:var(--acc-salmon)"></span>Salmon</button>
@@ -151,10 +155,9 @@
             <h3 class="card-name"><button type="button" class="card-open" aria-haspopup="dialog" aria-label="View Rabbit Recipe details" onclick="openModal('rabbit')">Rabbit Recipe</button></h3>
             <p class="card-variant">Rabbit Meat, Celery &amp; Green Beans</p>
             <p class="card-desc">Hypoallergenic, ultra-lean rabbit protein with celery, zucchini, and green beans. Ideal for dogs with sensitive skin or tummies.</p>
-            <dl class="card-macros num"><div><dt>Protein</dt><dd>70%</dd></div><div><dt>Superfoods</dt><dd>30%</dd></div><div><dt>Pack sizes</dt><dd>200g · 500g</dd></div></dl>
+            <dl class="card-macros num"><div><dt>Protein</dt><dd>70%</dd></div><div><dt>Superfoods</dt><dd>30%</dd></div><div><dt>From · 200g</dt><dd>Rp 67.500</dd></div></dl>
             <div class="card-foot">
               <span class="card-hint" aria-hidden="true">Tap to see full details <span class="arr-circle"><svg><use href="#i-arrow"/></svg></span></span>
-              <a class="card-wa" href="https://wa.me/6285110550168?text=Hi!%20I%20want%20to%20order%20the%20Rabbit%20Recipe" target="_blank" rel="noopener" aria-label="Order Rabbit Recipe on WhatsApp"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg></a>
             </div>
           </div>
         </article>
@@ -162,14 +165,13 @@
         <article class="recipe-card card is-interactive" data-recipe="salmon" style="--acc:var(--acc-salmon)">
           <div class="card-media"><picture><source media="(min-width:1024px)" type="image/webp" srcset="src/img/recipes/salmon-card-wide-small.webp?v=20261028 608w, src/img/recipes/salmon-card-wide.webp?v=20261028 1184w" sizes="(min-width:1280px) 590px, 45vw" width="1184" height="666"><img src="src/img/recipes/salmon-card.webp?v=20261028" srcset="src/img/recipes/salmon-card-small.webp?v=20261028 660w, src/img/recipes/salmon-card.webp?v=20261028 800w" sizes="(min-width:600px) 40vw, (min-width:400px) 76vw, calc(88vw - 35px)" alt="Salmon Recipe" width="800" height="548" loading="lazy" decoding="async"></picture></div>
           <div class="card-body">
-            <div class="card-tags"><span class="tag tag-avail">Available Now</span><span class="tag tag-best">Best Seller</span></div>
+            <div class="card-tags"><span class="tag tag-avail">Available Now</span></div>
             <h3 class="card-name"><button type="button" class="card-open" aria-haspopup="dialog" aria-label="View Salmon Recipe details" onclick="openModal('salmon')">Salmon Recipe</button></h3>
-            <p class="card-variant">Atlantic Salmon &amp; Veggies</p>
-            <p class="card-desc">Premium Atlantic salmon paired with pumpkin, purple sweet potato, berries, fresh greens, and our special wellness blend.</p>
-            <dl class="card-macros num"><div><dt>Protein</dt><dd>70%</dd></div><div><dt>Superfoods</dt><dd>30%</dd></div><div><dt>Pack sizes</dt><dd>200g · 500g</dd></div></dl>
+            <p class="card-variant">Norwegian Salmon &amp; Mix Berries</p>
+            <p class="card-desc">Premium Norwegian salmon paired with pumpkin, purple sweet potato, mixed berries, fresh greens, and our BIB Signature Functional Stack.</p>
+            <dl class="card-macros num"><div><dt>Protein</dt><dd>70%</dd></div><div><dt>Superfoods</dt><dd>30%</dd></div><div><dt>From · 200g</dt><dd>Rp 52.500</dd></div></dl>
             <div class="card-foot">
               <span class="card-hint" aria-hidden="true">Tap to see full details <span class="arr-circle"><svg><use href="#i-arrow"/></svg></span></span>
-              <a class="card-wa" href="https://wa.me/6285110550168?text=Hi!%20I%20want%20to%20order%20the%20Atlantic%20Salmon%20%26%20Veggies%20recipe" target="_blank" rel="noopener" aria-label="Order Salmon Recipe on WhatsApp"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg></a>
             </div>
           </div>
         </article>
@@ -179,12 +181,11 @@
           <div class="card-body">
             <div class="card-tags"><span class="tag tag-avail">Available Now</span></div>
             <h3 class="card-name"><button type="button" class="card-open" aria-haspopup="dialog" aria-label="View Wild Boar Recipe details" onclick="openModal('boar')">Wild Boar Recipe</button></h3>
-            <p class="card-variant">Boar, Liver &amp; Greens</p>
-            <p class="card-desc">Rich wild boar and pork liver crafted with kale, red cabbage, mixed berries, and our unique special blend.</p>
-            <dl class="card-macros num"><div><dt>Protein</dt><dd>70%</dd></div><div><dt>Superfoods</dt><dd>30%</dd></div><div><dt>Pack sizes</dt><dd>200g · 500g</dd></div></dl>
+            <p class="card-variant">Boar Meat, Kale &amp; Pak Choy</p>
+            <p class="card-desc">Rich wild boar meat and pork liver crafted with kale, pak choy, carrot, mixed berries, and our BIB Signature Functional Stack.</p>
+            <dl class="card-macros num"><div><dt>Protein</dt><dd>70%</dd></div><div><dt>Superfoods</dt><dd>30%</dd></div><div><dt>From · 200g</dt><dd>Rp 45.000</dd></div></dl>
             <div class="card-foot">
               <span class="card-hint" aria-hidden="true">Tap to see full details <span class="arr-circle"><svg><use href="#i-arrow"/></svg></span></span>
-              <a class="card-wa" href="https://wa.me/6285110550168?text=Hi!%20I%20want%20to%20order%20the%20Wild%20Boar%20Recipe" target="_blank" rel="noopener" aria-label="Order Wild Boar Recipe on WhatsApp"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg></a>
             </div>
           </div>
         </article>
@@ -194,12 +195,11 @@
           <div class="card-body">
             <div class="card-tags"><span class="tag tag-avail">Available Now</span></div>
             <h3 class="card-name"><button type="button" class="card-open" aria-haspopup="dialog" aria-label="View Chicken Recipe details" onclick="openModal('chicken')">Chicken Recipe</button></h3>
-            <p class="card-variant">Chicken, Veggies &amp; Superfoods</p>
-            <p class="card-desc">Lean chicken breast and thigh with chicken liver, heart, and gizzard, paired with pumpkin, sweet potato, carrot, broccoli, pak choy, and shiitake mushroom.</p>
-            <dl class="card-macros num"><div><dt>Protein</dt><dd>70%</dd></div><div><dt>Superfoods</dt><dd>30%</dd></div><div><dt>Pack sizes</dt><dd>200g · 500g</dd></div></dl>
+            <p class="card-variant">Chicken, Sweet Potato &amp; Broccoli</p>
+            <p class="card-desc">Probiotic chicken breast and thigh with liver, heart, and gizzard, paired with pumpkin, sweet potato, carrot, broccoli, pak choy, and shiitake mushroom.</p>
+            <dl class="card-macros num"><div><dt>Protein</dt><dd>70%</dd></div><div><dt>Superfoods</dt><dd>30%</dd></div><div><dt>From · 200g</dt><dd>Rp 39.000</dd></div></dl>
             <div class="card-foot">
               <span class="card-hint" aria-hidden="true">Tap to see full details <span class="arr-circle"><svg><use href="#i-arrow"/></svg></span></span>
-              <a class="card-wa" href="https://wa.me/6285110550168?text=Hi!%20I%20want%20to%20order%20the%20Chicken%20Recipe" target="_blank" rel="noopener" aria-label="Order Chicken Recipe on WhatsApp"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg></a>
             </div>
           </div>
         </article>
@@ -209,12 +209,11 @@
           <div class="card-body">
             <div class="card-tags"><span class="tag tag-avail">Available Now</span></div>
             <h3 class="card-name"><button type="button" class="card-open" aria-haspopup="dialog" aria-label="View Beef Recipe details" onclick="openModal('beef')">Beef Recipe</button></h3>
-            <p class="card-variant">Grass Fed Beef, Organs &amp; Superfoods</p>
+            <p class="card-variant">Grass Fed Beef, Sweet Potato &amp; Broccoli</p>
             <p class="card-desc">Grass fed beef with beef heart and lungs, paired with pumpkin, sweet potato, carrot, zucchini, broccoli, shiitake mushroom, and mixed berries.</p>
-            <dl class="card-macros num"><div><dt>Protein</dt><dd>70%</dd></div><div><dt>Superfoods</dt><dd>30%</dd></div><div><dt>Pack sizes</dt><dd>200g · 500g</dd></div></dl>
+            <dl class="card-macros num"><div><dt>Protein</dt><dd>70%</dd></div><div><dt>Superfoods</dt><dd>30%</dd></div><div><dt>From · 200g</dt><dd>Rp 55.000</dd></div></dl>
             <div class="card-foot">
               <span class="card-hint" aria-hidden="true">Tap to see full details <span class="arr-circle"><svg><use href="#i-arrow"/></svg></span></span>
-              <a class="card-wa" href="https://wa.me/6285110550168?text=Hi!%20I%20want%20to%20order%20the%20Beef%20Recipe" target="_blank" rel="noopener" aria-label="Order Beef Recipe on WhatsApp"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg></a>
             </div>
           </div>
         </article>
@@ -230,6 +229,54 @@
           <button type="button" class="icon-btn rc-btn rc-next" onclick="scrollCarousel(1)" aria-label="Scroll right"><svg aria-hidden="true" focusable="false"><use href="#i-right"/></svg></button>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3b · NEW ON THE MENU -->
+<section id="new" class="new-menu" aria-labelledby="new-title">
+  <div class="container new-grid">
+    <div class="sec-head new-head">
+      <p class="eyebrow">Just Landed</p>
+      <h2 class="sec-title" id="new-title">Two new recipes <em>in the bowl</em></h2>
+      <p class="sec-sub">Meet Lamb and Pork: two new proteins with beetroot and fresh greens. Made with 100% fresh, human-grade ingredients for all sizes and life stages.</p>
+    </div>
+
+    <figure class="new-photo">
+      <picture><img src="src/img/home/new-duo.webp?v=20261130" srcset="src/img/home/new-duo-small.webp?v=20261130 640w, src/img/home/new-duo.webp?v=20261130 1000w" sizes="(min-width:1280px) 540px, (min-width:1024px) 42vw, (min-width:768px) 60vw, calc(100vw - 40px)" alt="Bark in Bowl Lamb and Pork packs with a bowl of each recipe" width="1000" height="1250" loading="lazy" decoding="async"></picture>
+      <span class="pill-glass new-pill"><span class="dot" aria-hidden="true"></span>New this season</span>
+    </figure>
+
+    <div class="new-list">
+      <article class="new-card card is-interactive" data-recipe="lamb" style="--acc:var(--acc-lamb)">
+        <div class="new-thumb"><img src="src/img/recipes/lamb-thumb.webp?v=20261130c" alt="" width="480" height="480" loading="lazy" decoding="async"></div>
+        <div class="new-top">
+          <div class="card-tags"><span class="tag tag-new">New</span><span class="tag tag-avail">Available Now</span></div>
+          <h3 class="card-name"><button type="button" class="card-open" aria-haspopup="dialog" aria-label="View Lamb Recipe details" onclick="openModal('lamb')">Lamb Recipe</button></h3>
+          <p class="card-variant">Lamb, Green Bean &amp; Beetroot</p>
+        </div>
+        <p class="card-desc new-desc">Tender lamb meat with lamb liver and lungs, paired with pumpkin, zucchini, fresh green beans, and beetroot for a delicious new mealtime combo.</p>
+        <ul class="new-ings" aria-label="Key ingredients"><li>Lamb</li><li>Pumpkin</li><li>Green Beans</li><li>Beetroot</li></ul>
+        <dl class="card-macros num new-macros"><div><dt>Protein</dt><dd>70%</dd></div><div><dt>Superfoods</dt><dd>30%</dd></div><div><dt>From · 200g</dt><dd>Rp 70.000</dd></div></dl>
+        <div class="card-foot new-foot">
+          <span class="card-hint" aria-hidden="true">Tap to see full details <span class="arr-circle"><svg><use href="#i-arrow"/></svg></span></span>
+        </div>
+      </article>
+
+      <article class="new-card card is-interactive" data-recipe="pork" style="--acc:var(--acc-pork)">
+        <div class="new-thumb"><img src="src/img/recipes/pork-thumb.webp?v=20261130c" alt="" width="480" height="480" loading="lazy" decoding="async"></div>
+        <div class="new-top">
+          <div class="card-tags"><span class="tag tag-new">New</span><span class="tag tag-avail">Available Now</span></div>
+          <h3 class="card-name"><button type="button" class="card-open" aria-haspopup="dialog" aria-label="View Pork Recipe details" onclick="openModal('pork')">Pork Recipe</button></h3>
+          <p class="card-variant">Pork, Pak Choy &amp; Beetroot</p>
+        </div>
+        <p class="card-desc new-desc">Pork with pork heart and liver, paired with pumpkin, zucchini, pak choy, and beetroot. Ideal for allergy-prone dogs who need something different in their bowl.</p>
+        <ul class="new-ings" aria-label="Key ingredients"><li>Pork</li><li>Pumpkin</li><li>Pak Choy</li><li>Beetroot</li></ul>
+        <dl class="card-macros num new-macros"><div><dt>Protein</dt><dd>70%</dd></div><div><dt>Superfoods</dt><dd>30%</dd></div><div><dt>From · 200g</dt><dd>Rp 55.000</dd></div></dl>
+        <div class="card-foot new-foot">
+          <span class="card-hint" aria-hidden="true">Tap to see full details <span class="arr-circle"><svg><use href="#i-arrow"/></svg></span></span>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -293,14 +340,14 @@
           <span class="step-num" aria-hidden="true">01</span>
           <div>
             <h3 class="step-title">Pick a recipe</h3>
-            <p class="step-desc">Browse our menu above and tap any available recipe card to see full ingredients, benefits, and details.</p>
+            <p class="step-desc">Browse our menu above and tap any recipe card to see full ingredients, benefits, and nutrition facts.</p>
           </div>
         </li>
         <li class="step" style="--i:1">
           <span class="step-num" aria-hidden="true">02</span>
           <div>
-            <h3 class="step-title">Message us on WhatsApp</h3>
-            <p class="step-desc">Tap "Order Now" from inside any recipe or the button below. Tell us what you need — we'll confirm availability and pricing right away.</p>
+            <h3 class="step-title">Build your order &amp; send it</h3>
+            <p class="step-desc">Choose quantities and pack sizes below (5 large or 10 small packs gets you 5% off), then tap "Send order on WhatsApp". Your order arrives already written, and we'll confirm availability right away.</p>
           </div>
         </li>
         <li class="step" style="--i:2">
@@ -312,9 +359,9 @@
         </li>
       </ol>
       <div class="order-cta">
-        <a href="https://wa.me/6285110550168?text=Hi!%20I'd%20like%20to%20place%20an%20order%20from%20barkinbowl.id" target="_blank" rel="noopener" class="btn btn-wa btn-lg">
-          <svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>
+        <a href="#build" class="btn btn-forest btn-lg">
           Start Your Order
+          <svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg>
         </a>
       </div>
     </div>
@@ -322,6 +369,51 @@
       <picture><img src="src/img/home/order-packs.webp?v=20261028" srcset="src/img/home/order-packs-small.webp?v=20261028 800w, src/img/home/order-packs.webp?v=20261028 1440w" sizes="(min-width:1280px) 560px, (min-width:1024px) 45vw, (min-width:768px) 600px, calc(100vw - 40px)" alt="The Bark in Bowl range of sealed 200g and 500g fresh packs with vegetables" width="1440" height="1200" loading="lazy" decoding="async"></picture>
       <span class="pill-glass order-pill"><span class="dot" aria-hidden="true"></span>Sealed 200g &amp; 500g fresh packs</span>
     </figure>
+  </div>
+</section>
+
+<!-- 6a · BUILD YOUR ORDER -->
+<section id="build" class="build" aria-labelledby="build-title">
+  <div class="container">
+    <div class="sec-head sec-head--split">
+      <p class="eyebrow">Order Online</p>
+      <h2 class="sec-title" id="build-title">Build your order</h2>
+      <p class="sec-sub">Choose your recipes and pack sizes, add your name, and send it to us on WhatsApp. Our admin will confirm availability and arrange delivery or pickup.</p>
+    </div>
+
+    <p class="promo-pill"><span class="promo-badge">5% off</span><span>Order <b>5 large (500g)</b> or <b>10 small (200g)</b> packs and get 5% off your whole order, applied automatically.</span></p>
+
+    <div class="build-grid">
+      <ul class="pick-list" id="pick-list" aria-label="Recipes"></ul>
+      <noscript><p class="pick-noscript">Order picking needs JavaScript. You can still <a href="https://wa.me/6285110550168?text=Hi!%20I'd%20like%20to%20place%20an%20order%20from%20barkinbowl.id">message us on WhatsApp</a>.</p></noscript>
+
+      <aside class="build-summary card" id="build-summary" aria-labelledby="summary-title">
+        <div class="bs-head">
+          <h3 class="bs-title" id="summary-title">Your order</h3>
+          <button type="button" class="bs-clear" id="bs-clear" hidden>Clear</button>
+        </div>
+        <p class="bs-empty" id="bs-empty">No packs yet. Use the + buttons to add recipes.</p>
+        <ul class="bs-lines" id="bs-lines"></ul>
+        <div class="bs-promo" id="bs-promo" hidden>
+          <p class="bs-promo-text" id="bs-promo-text"></p>
+          <div class="bs-promo-bar" aria-hidden="true"><span id="bs-promo-fill"></span></div>
+        </div>
+        <dl class="bs-break num" id="bs-break" hidden>
+          <div><dt>Subtotal</dt><dd id="bs-sub"></dd></div>
+          <div class="bs-disc"><dt>Bulk discount 5%</dt><dd id="bs-disc"></dd></div>
+        </dl>
+        <p class="bs-total num" id="bs-total" hidden></p>
+        <p class="bs-deliv" id="bs-deliv" hidden><span aria-hidden="true">+</span> Delivery fee, confirmed by our admin on WhatsApp</p>
+        <div class="bs-field">
+          <label for="bs-name">Your name</label>
+          <input id="bs-name" name="name" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Sarah" aria-describedby="bs-name-err">
+          <p class="bs-err" id="bs-name-err" hidden>Please add your name so we know who's ordering.</p>
+        </div>
+        <a class="btn btn-wa btn-block bs-send is-disabled" id="bs-send" href="#build" target="_blank" rel="noopener" aria-disabled="true"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Send order on WhatsApp</a>
+        <p class="bs-note">Opens WhatsApp with your order already written. Nothing is charged here.</p>
+        <span class="sr-only" id="bs-live" aria-live="polite"></span>
+      </aside>
+    </div>
   </div>
 </section>
 
@@ -490,9 +582,9 @@
 <!-- Persistent order CTA: mobile bar + desktop float -->
 <div class="order-bar" id="order-bar" aria-hidden="true" inert>
   <a href="#menu" class="btn btn-ghost">See Our Menu</a>
-  <a href="https://wa.me/6285110550168?text=Hi!%20I'd%20like%20to%20order%20from%20barkinbowl.id" target="_blank" rel="noopener" class="btn btn-wa"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Order via WhatsApp</a>
+  <a href="https://wa.me/6285110550168?text=Hi!%20I'd%20like%20to%20order%20from%20barkinbowl.id" target="_blank" rel="noopener" class="btn btn-wa" id="bar-order"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span id="bar-order-label">Order via WhatsApp</span></a>
 </div>
-<a href="https://wa.me/6285110550168?text=Hi!%20I'd%20like%20to%20order%20from%20barkinbowl.id" target="_blank" rel="noopener" class="wa-float" aria-label="Order on WhatsApp" title="Order on WhatsApp" aria-hidden="true" inert><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg></a>
+<a href="https://wa.me/6285110550168?text=Hi!%20I'd%20like%20to%20order%20from%20barkinbowl.id" target="_blank" rel="noopener" class="wa-float" aria-label="Order on WhatsApp" title="Order on WhatsApp" aria-hidden="true" inert><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg><span class="cart-count num" hidden></span></a>
 
 <!-- Recipe dialog (bottom sheet on mobile) -->
 <dialog class="recipe-dialog" id="recipe-dialog" aria-labelledby="modal-name">
@@ -512,13 +604,15 @@
         <div class="rd-tags"><span class="tag tag-avail">Available Now</span><span class="tag tag-new" id="modal-tag-new">New</span><span class="tag tag-best" id="modal-tag-bestseller">Best Seller</span></div>
         <h2 class="rd-name" id="modal-name"></h2>
         <p class="rd-variant" id="modal-variant"></p>
+        <p class="rd-price num" id="modal-price"></p>
         <p class="rd-desc" id="modal-desc"></p>
         <div class="rd-macros modal-macros num" id="modal-macros"></div>
         <div class="modal-ingredients"><h3 class="rd-h">Ingredients</h3><div class="ingredient-list" id="modal-ingredient-list"></div></div>
+        <div class="modal-nutrition" id="modal-nutrition" hidden><h3 class="rd-h">Nutrition Facts <span class="rd-h-note">as fed, per 100g</span></h3><dl class="nutri-table num" id="modal-nutrition-list"></dl></div>
         <div class="modal-benefits"><h3 class="rd-h">Key Benefits</h3><ul class="benefit-list" id="modal-benefits-list"></ul></div>
       </div>
       <span class="sr-only" id="rd-live" aria-live="polite"></span>
-      <div class="rd-cta"><a id="modal-cta-link" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-block modal-cta"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Order This Recipe on WhatsApp</a></div>
+      <div class="rd-cta"><button type="button" class="btn btn-ghost btn-block rd-pick" id="modal-pick">Add to my order<svg aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></button><a id="modal-cta-link" href="#" target="_blank" rel="noopener" class="btn btn-wa btn-block modal-cta"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Order on WhatsApp</a></div>
     </div>
   </div>
 </dialog>
@@ -531,10 +625,11 @@
   </div>
   <ol class="sheet-links">
     <li><a href="#menu"><span class="n" aria-hidden="true">01</span>Menu</a></li>
-    <li><a href="#why"><span class="n" aria-hidden="true">02</span>Why Us</a></li>
-    <li><a href="#order"><span class="n" aria-hidden="true">03</span>How to Order</a></li>
-    <li><a href="#stores"><span class="n" aria-hidden="true">04</span>Stores</a></li>
-    <li><a href="GuidePage/"><span class="n" aria-hidden="true">05</span>Feeding Guide</a></li>
+    <li><a href="#new"><span class="n" aria-hidden="true">02</span>New Recipes</a></li>
+    <li><a href="#why"><span class="n" aria-hidden="true">03</span>Why Us</a></li>
+    <li><a href="#order"><span class="n" aria-hidden="true">04</span>How to Order</a></li>
+    <li><a href="#stores"><span class="n" aria-hidden="true">05</span>Stores</a></li>
+    <li><a href="GuidePage/"><span class="n" aria-hidden="true">06</span>Feeding Guide</a></li>
   </ol>
   <div class="sheet-foot">
     <a class="btn btn-wa btn-block" href="https://wa.me/6285110550168?text=Hi!%20I'd%20like%20to%20place%20an%20order%20from%20barkinbowl.id" target="_blank" rel="noopener"><svg aria-hidden="true" focusable="false"><use href="#i-wa"/></svg>Order via WhatsApp</a>
@@ -545,52 +640,59 @@
 
 <script>
   const WA = 'https://wa.me/6285110550168';
+  const SIZES = ['200g', '500g'];
+  const rupiah = n => 'Rp ' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   const PAW_MARK = '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor"><path d="M18 54a32 17 0 0 0 64 0" stroke-width="4" stroke-linecap="round"/><line x1="18" y1="54" x2="82" y2="54" stroke-width="4" stroke-linecap="round"/><g fill="currentColor" stroke="none"><ellipse cx="50" cy="37" rx="13" ry="10.5"/><ellipse cx="31" cy="23" rx="5.6" ry="7.6"/><ellipse cx="43" cy="14.5" rx="5.2" ry="7"/><ellipse cx="57" cy="14.5" rx="5.2" ry="7"/><ellipse cx="69" cy="23" rx="5.6" ry="7.6"/></g></svg>';
   const products = {
     salmon: {
-      isBestSeller: true,
+      price: { '200g': 52500, '500g': 105000 },
       photo: 'src/img/recipes/salmon-photo-wide.webp?v=20261028',
       bg: 'linear-gradient(135deg, #e8f0e0, #d0e4c0)',
       name: 'Salmon Recipe',
-      variant: 'Atlantic Salmon & Veggies',
-      desc: 'Premium fresh Atlantic salmon paired with a low-glycemic, antioxidant-rich medley of pumpkin, purple sweet potato, fresh berries, and mushrooms. Packed with Omega-3 fatty acids to help support a lustrous coat, calm itchy skin, and protect joint mobility.',
-      waMsg: "Hi! I want to order the Atlantic Salmon & Veggies recipe",
-      ingredients: ['Atlantic Salmon', 'Pumpkin', 'Purple Sweet Potato', 'Carrots', 'Zucchini', 'Broccoli', 'Shiitake Mushrooms', 'Oyster Mushrooms', 'Mixed Berries', 'Bark in Bowl Special Mix'],
+      variant: 'Norwegian Salmon & Mix Berries',
+      desc: 'Premium fresh Norwegian salmon paired with a low-glycemic, antioxidant-rich medley of pumpkin, purple sweet potato, carrot, zucchini, broccoli, mixed berries, and shiitake mushroom. Packed with Omega-3 fatty acids to help support a lustrous coat, calm itchy skin, and protect joint mobility.',
+      waMsg: "Hi! I want to order the Salmon Recipe",
+      ingredients: ['Salmon Meat', 'Pumpkin', 'Purple Sweet Potato', 'Carrot', 'Zucchini', 'Broccoli', 'Shiitake Mushroom', 'Mixed Berries', 'BIB Signature Functional Stack'],
+      nutrition: [['Calories', '154.28 kcal'], ['Calories from fat', '71.28 kcal'], ['Moisture', '70.22%'], ['Protein', '17.32%'], ['Fat', '7.92%'], ['Carbohydrate', '3.43%'], ['Fiber', '0.56%'], ['Ash', '1.11%']],
       benefits: [
-        '70% premium Atlantic salmon for highly digestible lean protein',
+        '70% premium Norwegian salmon for highly digestible lean protein',
         'Rich in long-chain Omega-3s to promote radiant coat and skin health',
         'Antioxidant-rich berries and purple sweet potato defend cellular health',
-        'Dual-mushroom complex (Shiitake & Oyster) to optimize immune defense',
-        'Pumpkin and fiber-rich roots ensure smooth, optimal digestion',
-        'Enriched with our Bark in Bowl Special Mix for baseline micronutrient balance'
+        'Shiitake mushroom and mixed berries help support a strong immune system',
+        'Pumpkin, carrot, and zucchini provide gentle fiber for easy digestion',
+        'Enriched with BIB Signature Functional Stack for complete canine nutrition'
       ]
     },
     boar: {
+      price: { '200g': 45000, '500g': 90000 },
       photo: 'src/img/recipes/boar-photo-wide.webp?v=20261028',
       bg: 'linear-gradient(135deg, #e0e8d8, #c4d8b0)',
       name: 'Wild Boar Recipe',
-      variant: 'Boar, Liver & Greens',
-      desc: 'A bold, nutrient-dense recipe centering lean minced wild boar and premium pork liver. Enhanced with dark, mineral-heavy greens like kale and pak choy, vibrant red cabbage, and wholesome superfoods. Formulated specially to fuel high-stamina dogs or safely satisfy food-sensitive pups needing a novel protein profile.',
+      variant: 'Boar Meat, Kale & Pak Choy',
+      desc: 'A bold, nutrient-dense recipe centering lean minced wild boar and premium pork liver. Enhanced with dark, mineral-heavy greens like kale and pak choy, plus pumpkin, carrot, shiitake mushrooms, and mixed berries. Formulated specially to fuel high-stamina dogs or safely satisfy food-sensitive pups needing a novel protein profile.',
       waMsg: "Hi! I want to order the Wild Boar Recipe",
-      ingredients: ['Minced Wild Boar', 'Pork Liver', 'Pumpkin', 'Kale', 'Pak Choy', 'Red Cabbage', 'Shiitake Mushrooms', 'Oyster Mushrooms', 'Mixed Berries', 'Bark in Bowl Special Mix'],
+      ingredients: ['Wild Boar Meat', 'Pork Liver', 'Pumpkin', 'Kale', 'Pak Choy', 'Carrot', 'Shiitake Mushrooms', 'Mixed Berries', 'BIB Signature Functional Stack'],
+      nutrition: [['Calories', '109.39 kcal'], ['Calories from fat', '30.87 kcal'], ['Moisture', '76.21%'], ['Protein', '17.88%'], ['Fat', '3.43%'], ['Carbohydrate', '1.75%'], ['Fiber', '1.00%'], ['Ash', '0.73%']],
       benefits: [
         '70% high-quality wild boar and pork liver for superior muscle maintenance',
         'Novel, clean protein alternative perfect for allergy-prone systems',
         'Nutrient-packed pork liver introduces massive natural stores of B-vitamins and Iron',
-        'Vibrant combination of Kale, Pak Choy, and Cabbage delivers crucial phytonutrients',
-        'Beta-glucans sourced from raw mushrooms naturally fortify immunity',
-        'Carefully rounded out with our Bark in Bowl Special Mix for optimal canine vitality'
+        'Kale, pak choy, and carrot deliver crucial phytonutrients and antioxidants',
+        'Easy to digest, and shiitake mushrooms help support the immune system',
+        'Enriched with BIB Signature Functional Stack for complete canine nutrition'
       ]
     },
     rabbit: {
+      price: { '200g': 67500, '500g': 135000 },
       isBestSeller: true,
       photo: 'src/img/recipes/rabbit-photo-wide.webp?v=20261028',
       bg: 'linear-gradient(135deg, #fde8cc, #f5c98a)',
       name: 'Rabbit Recipe',
       variant: 'Rabbit Meat, Celery & Green Beans',
-      desc: 'A gentle yet protein-rich recipe built around rabbit meat, liver, heart, and kidney — paired with fresh celery, zucchini, green beans, pumpkin, and shiitake mushrooms. Specially formulated for dogs with food sensitivities, sensitive skin, or digestive concerns. Made with 100% fresh, human-grade ingredients.',
+      desc: 'A gentle yet protein-rich recipe built around rabbit meat, liver, heart, and kidney — paired with fresh celery, zucchini, green beans, pumpkin, shiitake mushrooms, and mixed berries. Specially formulated for dogs with food sensitivities, sensitive skin, or digestive concerns. Made with 100% fresh, human-grade ingredients.',
       waMsg: "Hi! I want to order the Rabbit Recipe",
-      ingredients: ['Rabbit Meat', 'Rabbit Liver', 'Rabbit Heart', 'Rabbit Kidney', 'Pumpkin', 'Celery', 'Zucchini', 'Green Beans', 'Shiitake Mushroom', 'BIB Signature Functional Stack'],
+      ingredients: ['Rabbit Meat', 'Rabbit Liver', 'Rabbit Heart', 'Rabbit Kidney', 'Pumpkin', 'Celery', 'Zucchini', 'Green Beans', 'Shiitake Mushroom', 'Mixed Berries', 'BIB Signature Functional Stack'],
+      nutrition: [['Calories', '119.22 kcal'], ['Calories from fat', '33.66 kcal'], ['Moisture', '73.72%'], ['Protein', '19.65%'], ['Fat', '3.74%'], ['Carbohydrate', '1.74%'], ['Fiber', '0.38%'], ['Ash', '1.15%']],
       benefits: [
         'Novel hypoallergenic protein ideal for dogs with food allergies or intolerances',
         'Rabbit organ trio (liver, heart, kidney) delivers dense natural micronutrients',
@@ -601,30 +703,34 @@
       ]
     },
     chicken: {
+      price: { '200g': 39000, '500g': 78000 },
       photo: 'src/img/recipes/chicken-photo-wide.webp?v=20261028',
       bg: 'linear-gradient(135deg, #fff2d6, #f6dfa0)',
       name: 'Chicken Recipe',
-      variant: 'Chicken, Veggies & Superfoods',
-      desc: 'A well-rounded recipe built on lean chicken breast and thigh, enriched with chicken liver, heart, and gizzard for dense natural nutrition. Paired with pumpkin, sweet potato, carrot, broccoli, pak choy, and shiitake mushroom for a balanced, everyday meal your dog will love.',
+      variant: 'Chicken, Sweet Potato & Broccoli',
+      desc: 'A well-rounded recipe built on probiotic chicken breast and thigh, enriched with probiotic chicken liver, heart, and gizzard for dense natural nutrition. Paired with pumpkin, sweet potato, carrot, broccoli, pak choy, shiitake mushroom, and mixed berries, plus eggshell powder for natural calcium. A balanced, everyday meal your dog will love.',
       waMsg: "Hi! I want to order the Chicken Recipe",
-      ingredients: ['Chicken Breast', 'Chicken Thigh', 'Chicken Liver', 'Chicken Heart', 'Chicken Gizzard', 'Pumpkin', 'Sweet Potato', 'Carrot', 'Broccoli', 'Pak Choy', 'Shiitake Mushroom', 'Mixed Berries', 'BIB Signature Functional Stack'],
+      ingredients: ['Probiotic Chicken Breast', 'Probiotic Chicken Thigh', 'Probiotic Chicken Liver', 'Probiotic Chicken Heart', 'Probiotic Chicken Gizzard', 'Pumpkin', 'Sweet Potato', 'Carrot', 'Broccoli', 'Pak Choy', 'Shiitake Mushroom', 'Mixed Berries', 'Eggshell Powder', 'BIB Signature Functional Stack'],
+      nutrition: [['Calories', '112.5 kcal'], ['Calories from fat', '19.26 kcal'], ['Moisture', '73.8%'], ['Protein', '20.06%'], ['Fat', '2.14%'], ['Carbohydrate', '3.25%'], ['Fiber', '0.71%'], ['Ash', '0.75%']],
       benefits: [
-        '70% premium chicken breast and thigh for lean, highly digestible protein',
+        '70% premium probiotic chicken breast and thigh for lean, highly digestible protein',
         'Chicken liver, heart, and gizzard deliver dense natural vitamins, iron, and taurine',
         'Pumpkin, sweet potato, and carrot provide gentle, fiber-rich digestive support',
-        'Broccoli and pak choy add antioxidants and phytonutrients for daily wellness',
+        'Eggshell powder adds natural calcium, while broccoli and pak choy support everyday wellness',
         'Shiitake mushroom and mixed berries support a strong immune system',
         'Enriched with BIB Signature Functional Stack for complete canine nutrition'
       ]
     },
     beef: {
+      price: { '200g': 55000, '500g': 110000 },
       photo: 'src/img/recipes/beef-photo-wide.webp?v=20261028',
       bg: 'linear-gradient(135deg, #f6dcd4, #dba695)',
       name: 'Beef Recipe',
-      variant: 'Grass Fed Beef, Organs & Superfoods',
+      variant: 'Grass Fed Beef, Sweet Potato & Broccoli',
       desc: 'A hearty, iron-rich recipe built on 100% grass fed beef, enriched with beef heart and lungs for dense, natural nutrition. Balanced with pumpkin, sweet potato, carrot, zucchini, broccoli, shiitake mushroom, and mixed berries for a robust everyday meal that fuels active dogs.',
       waMsg: "Hi! I want to order the Beef Recipe",
       ingredients: ['Grass Fed Beef', 'Grass Fed Beef Heart', 'Grass Fed Beef Lungs', 'Pumpkin', 'Sweet Potato', 'Carrot', 'Zucchini', 'Broccoli', 'Shiitake Mushroom', 'Mixed Berries', 'BIB Signature Functional Stack'],
+      nutrition: [['Calories', '101.11 kcal'], ['Calories from fat', '23.31 kcal'], ['Moisture', '77.32%'], ['Protein', '15.13%'], ['Fat', '2.59%'], ['Carbohydrate', '4.32%'], ['Fiber', '0.23%'], ['Ash', '0.64%']],
       benefits: [
         '70% grass fed beef for rich, highly digestible muscle-building protein',
         'Beef heart is naturally loaded with taurine and CoQ10 to support heart health',
@@ -633,10 +739,50 @@
         'Zucchini, broccoli, shiitake mushroom, and mixed berries boost antioxidants and immunity',
         'Enriched with BIB Signature Functional Stack for complete canine nutrition'
       ]
+    },
+    lamb: {
+      price: { '200g': 70000, '500g': 140000 },
+      isNew: true,
+      photo: 'src/img/recipes/lamb-photo-wide.webp?v=20261130b',
+      v: '?v=20261130b',
+      name: 'Lamb Recipe',
+      variant: 'Lamb Meat, Green Bean & Beetroot',
+      desc: 'Tender lamb meat enriched with lamb liver and lungs, paired with pumpkin, zucchini, fresh green beans, and beetroot. Finished with shiitake, mixed berries, and our BIB Signature Functional Stack. Made for all sizes and life stages with 100% fresh, human-grade ingredients.',
+      waMsg: "Hi! I want to order the Lamb Recipe",
+      ingredients: ['Lamb Meat', 'Lamb Liver', 'Lamb Lungs', 'Pumpkin', 'Zucchini', 'Green Beans', 'Beetroot', 'Shiitake', 'Mixed Berries', 'BIB Signature Functional Stack'],
+      nutrition: [['Calories', '133.08 kcal'], ['Calories from fat', '48.60 kcal'], ['Moisture', '72.68%'], ['Protein', '19.15%'], ['Fat', '5.40%'], ['Carbohydrate', '1.97%'], ['Fiber', '0.89%'], ['Ash', '0.80%']],
+      benefits: [
+        'Anti-inflammatory support from beetroot, berries, and whole-food ingredients',
+        'Supports a healthy immune system with shiitake and mixed berries',
+        'Easy to digest, with gentle fiber from pumpkin, zucchini, and green beans',
+        'Lamb liver and lungs add dense natural vitamins, iron, and minerals',
+        'Made for all sizes and life stages',
+        'Enriched with BIB Signature Functional Stack for complete canine nutrition'
+      ]
+    },
+    pork: {
+      price: { '200g': 55000, '500g': 110000 },
+      isNew: true,
+      photo: 'src/img/recipes/pork-photo-wide.webp?v=20261130b',
+      v: '?v=20261130b',
+      name: 'Pork Recipe',
+      variant: 'Pork, Pak Choy & Beetroot',
+      desc: 'Pork with pork heart and pork liver, paired with pumpkin, zucchini, pak choy, and beetroot. Finished with shiitake, mixed berries, and our BIB Signature Functional Stack. Ideal for allergy-prone dogs, and made for all sizes and life stages with 100% fresh, human-grade ingredients.',
+      waMsg: "Hi! I want to order the Pork Recipe",
+      ingredients: ['Pork', 'Pork Heart', 'Pork Liver', 'Pumpkin', 'Zucchini', 'Pak Choy', 'Beetroot', 'Shiitake', 'Mixed Berries', 'BIB Signature Functional Stack'],
+      nutrition: [['Calories', '118.53 kcal'], ['Calories from fat', '31.05 kcal'], ['Moisture', '73.73%'], ['Protein', '20.23%'], ['Fat', '3.45%'], ['Carbohydrate', '1.64%'], ['Fiber', '0.29%'], ['Ash', '0.95%']],
+      benefits: [
+        'Ideal for allergy-prone dogs needing a different protein',
+        'Supports a healthy immune system with shiitake and mixed berries',
+        'Easy to digest, with gentle fiber from pumpkin and zucchini',
+        'Pork heart and liver add natural taurine, B-vitamins, and iron',
+        'Made for all sizes and life stages',
+        'Enriched with BIB Signature Functional Stack for complete canine nutrition'
+      ]
     }
   };
 
-  const ORDER = ['rabbit', 'salmon', 'boar', 'chicken', 'beef'];
+  const ORDER = ['rabbit', 'salmon', 'boar', 'chicken', 'beef', 'lamb', 'pork'];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
   const dlg = document.getElementById('recipe-dialog');
@@ -647,7 +793,7 @@
   /* ── Recipe dialog ── */
   /* Art-directed photo: 3:4 portrait in the desktop column (≥1024px), 4:3 band in the sheet / tablet dialog. */
   const MODAL_V = '?v=20261028';
-  const modalSet = (id, crop, smallW, fullW) => 'src/img/recipes/' + id + '-' + crop + '-small.webp' + MODAL_V + ' ' + smallW + 'w, src/img/recipes/' + id + '-' + crop + '.webp' + MODAL_V + ' ' + fullW + 'w';
+  const modalSet = (id, crop, smallW, fullW) => { const v = (products[id] && products[id].v) || MODAL_V; return 'src/img/recipes/' + id + '-' + crop + '-small.webp' + v + ' ' + smallW + 'w, src/img/recipes/' + id + '-' + crop + '.webp' + v + ' ' + fullW + 'w'; };
   const MODAL_SIZES_DESK = '(min-height:910px) 600px, 66vh';
   const MODAL_SIZES_MOB = '(min-width:768px) 640px, 100vw';
   function modalPicture(id, p) {
@@ -673,12 +819,13 @@
     document.getElementById('modal-tag-bestseller').style.display = p.isBestSeller ? '' : 'none';
     document.getElementById('modal-name').textContent = p.name;
     document.getElementById('modal-variant').textContent = p.variant;
+    document.getElementById('modal-price').innerHTML = SIZES.map(sz => `<span><b>${rupiah(p.price[sz])}</b> / ${sz}</span>`).join('');
     document.getElementById('modal-desc').textContent = p.desc;
-    document.getElementById('modal-macros').innerHTML = `
-      <div class="macro"><span class="macro-num">70%</span><span class="macro-label">Protein</span></div>
-      <div class="macro"><span class="macro-num">30%</span><span class="macro-label">Superfoods</span></div>
-      <div class="macro"><span class="macro-num">200g · 500g</span><span class="macro-label">Pack sizes</span></div>
-    `;
+    const macros = p.macros || [['70%', 'Protein'], ['30%', 'Superfoods'], ['200g · 500g', 'Pack sizes']];
+    document.getElementById('modal-macros').innerHTML = macros.map(m => `<div class="macro"><span class="macro-num">${m[0]}</span><span class="macro-label">${m[1]}</span></div>`).join('');
+    const nutri = document.getElementById('modal-nutrition');
+    nutri.hidden = !p.nutrition;
+    document.getElementById('modal-nutrition-list').innerHTML = p.nutrition ? p.nutrition.map(n => `<div><dt>${n[0]}</dt><dd>${n[1]}</dd></div>`).join('') : '';
     document.getElementById('modal-ingredient-list').innerHTML = p.ingredients.map(i => `<span class="ingredient-pill">${i}</span>`).join('');
     document.getElementById('modal-benefits-list').innerHTML = p.benefits.map(b => `<li class="benefit-item">${b}</li>`).join('');
     const cta = document.getElementById('modal-cta-link');
@@ -780,6 +927,203 @@
   }));
   updateCarousel();
 
+
+  /* ── Build your order: quantities per recipe & pack size → prefilled WhatsApp message ── */
+  const MAX_QTY = 50;
+  const STORE_KEY = 'bib-order-v1';
+  const pickList = document.getElementById('pick-list');
+  const bsLines = document.getElementById('bs-lines');
+  const bsEmpty = document.getElementById('bs-empty');
+  const bsTotal = document.getElementById('bs-total');
+  const bsClear = document.getElementById('bs-clear');
+  const bsName = document.getElementById('bs-name');
+  const bsErr = document.getElementById('bs-name-err');
+  const bsSend = document.getElementById('bs-send');
+  const bsLive = document.getElementById('bs-live');
+  const barOrder = document.getElementById('bar-order');
+  const barOrderLabel = document.getElementById('bar-order-label');
+  const BAR_DEFAULT_HREF = barOrder.href;
+  /* Top-right nav button + desktop float: show the pack count and go to the order summary once something is picked */
+  const navCta = document.querySelector('.nav-cta');
+  const waFloat = document.querySelector('.wa-float');
+  const ctaDefaults = [navCta, waFloat].map(el => ({ el, href: el.href, label: el.getAttribute('aria-label'), title: el.getAttribute('title') }));
+  const navLong = navCta.querySelector('.nav-cta-long');
+  let cart = {};
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    if (saved.cart && typeof saved.cart === 'object') cart = saved.cart;
+    if (typeof saved.name === 'string') bsName.value = saved.name;
+  } catch (e) { /* storage unavailable: start empty */ }
+  const keyOf = (id, size) => id + '|' + size;
+  const qtyOf = (id, size) => Math.max(0, Math.min(MAX_QTY, parseInt(cart[keyOf(id, size)], 10) || 0));
+  const totalPacks = () => ORDER.reduce((n, id) => n + SIZES.reduce((m, sz) => m + qtyOf(id, sz), 0), 0);
+  const subtotal = () => ORDER.reduce((n, id) => n + SIZES.reduce((m, sz) => m + qtyOf(id, sz) * products[id].price[sz], 0), 0);
+  /* Bulk discount: 5 × 500g or 10 × 200g packs → 5% off the whole order */
+  const DISCOUNT = { rate: 0.05, min: { '500g': 5, '200g': 10 } };
+  const sizeCount = sz => ORDER.reduce((n, id) => n + qtyOf(id, sz), 0);
+  const hasDiscount = () => sizeCount('500g') >= DISCOUNT.min['500g'] || sizeCount('200g') >= DISCOUNT.min['200g'];
+  const discountAmt = () => hasDiscount() ? Math.round(subtotal() * DISCOUNT.rate) : 0;
+  const totalPrice = () => subtotal() - discountAmt();
+  const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify({ cart, name: bsName.value })); } catch (e) {} };
+  const shortName = id => products[id].name.replace(/ Recipe$/, '');
+  const thumbOf = id => 'src/img/recipes/' + id + '-pick.webp?v=20261130';
+
+  pickList.innerHTML = ORDER.map(id => {
+    const p = products[id];
+    const steppers = SIZES.map(sz => `
+          <div class="stepper" data-id="${id}" data-size="${sz}" role="group" aria-label="${p.name}, ${sz} packs">
+            <span class="stepper-size"><span class="size-label">${sz} pack</span><span class="size-price num">${rupiah(p.price[sz])}</span></span>
+            <span class="qty">
+              <button type="button" class="step-btn step-minus" data-d="-1" aria-label="Remove one ${sz} ${shortName(id)}"><svg aria-hidden="true" focusable="false"><use href="#i-minus"/></svg></button>
+              <output class="step-qty num" aria-live="polite">0</output>
+              <button type="button" class="step-btn step-plus" data-d="1" aria-label="Add one ${sz} ${shortName(id)}"><svg aria-hidden="true" focusable="false"><use href="#i-plus"/></svg><span class="step-add" aria-hidden="true">Add</span></button>
+            </span>
+          </div>`).join('');
+    return `
+      <li class="pick-row" id="pick-${id}" style="--acc:var(--acc-${id})" tabindex="-1">
+        <img class="pick-thumb" src="${thumbOf(id)}" alt="" width="160" height="160" loading="lazy" decoding="async">
+        <div class="pick-info">
+          <h3 class="pick-name">${p.name}${p.isNew ? ' <span class="tag tag-new">New</span>' : ''}</h3>
+          <p class="pick-variant">${p.variant}</p>
+        </div>
+        <div class="pick-steppers">${steppers}
+        </div>
+      </li>`;
+  }).join('');
+
+  function buildMessage() {
+    const lines = [];
+    ORDER.forEach(id => SIZES.forEach(sz => { const q = qtyOf(id, sz); if (q) lines.push(products[id].name + ' (' + sz + ') x ' + q + ' = ' + rupiah(q * products[id].price[sz])); }));
+    const n = totalPacks();
+    return "Hi Bark in Bowl! I'd like to order:\n\n" +
+      lines.map((l, i) => (i + 1) + '. ' + l).join('\n') +
+      (hasDiscount()
+        ? '\n\nSubtotal: ' + rupiah(subtotal()) + '\nBulk discount 5%: -' + rupiah(discountAmt()) + '\nTotal: ' + rupiah(totalPrice()) + ' (' + n + (n === 1 ? ' pack' : ' packs') + ')'
+        : '\n\nTotal: ' + rupiah(totalPrice()) + ' (' + n + (n === 1 ? ' pack' : ' packs') + ')') +
+      '\nDelivery fee: to be confirmed' +
+      '\nName: ' + bsName.value.trim() +
+      '\n\n(Sent from barkinbowl.id)';
+  }
+
+  function renderOrder() {
+    pickList.querySelectorAll('.stepper').forEach(st => {
+      const q = qtyOf(st.dataset.id, st.dataset.size);
+      st.querySelector('.step-qty').textContent = q;
+      st.classList.toggle('has-qty', q > 0);
+      st.querySelector('[data-d="-1"]').disabled = q === 0;
+      st.querySelector('[data-d="1"]').disabled = q >= MAX_QTY;
+    });
+    pickList.querySelectorAll('.pick-row').forEach(row => {
+      const id = row.id.slice(5);
+      row.classList.toggle('is-picked', SIZES.some(sz => qtyOf(id, sz) > 0));
+    });
+    const items = [];
+    ORDER.forEach(id => SIZES.forEach(sz => { const q = qtyOf(id, sz); if (q) items.push({ id, sz, q }); }));
+    bsLines.innerHTML = items.map(it => `<li style="--acc:var(--acc-${it.id})"><span class="bs-item"><span class="bs-q num">${it.q}×</span>${shortName(it.id)}<span class="bs-size">${it.sz}</span></span><span class="bs-qty num">${rupiah(it.q * products[it.id].price[it.sz])}</span></li>`).join('');
+    const n = totalPacks();
+    bsEmpty.hidden = n > 0;
+    bsClear.hidden = n === 0;
+    bsTotal.hidden = n === 0;
+    document.getElementById('bs-deliv').hidden = n === 0;
+    bsTotal.innerHTML = '<span>Total · ' + n + (n === 1 ? ' pack' : ' packs') + '</span><b>' + rupiah(totalPrice()) + '</b>';
+    const disc = hasDiscount();
+    document.getElementById('bs-break').hidden = !disc;
+    document.getElementById('bs-sub').textContent = rupiah(subtotal());
+    document.getElementById('bs-disc').textContent = '−' + rupiah(discountAmt());
+    const promo = document.getElementById('bs-promo');
+    const promoText = document.getElementById('bs-promo-text');
+    promo.hidden = n === 0;
+    promo.classList.toggle('is-unlocked', disc);
+    if (disc) {
+      promoText.innerHTML = '<b>5% bulk discount applied!</b> You save ' + rupiah(discountAmt()) + '.';
+      document.getElementById('bs-promo-fill').style.width = '100%';
+    } else {
+      const needL = DISCOUNT.min['500g'] - sizeCount('500g');
+      const needS = DISCOUNT.min['200g'] - sizeCount('200g');
+      const progL = sizeCount('500g') / DISCOUNT.min['500g'];
+      const progS = sizeCount('200g') / DISCOUNT.min['200g'];
+      promoText.innerHTML = progL >= progS
+        ? 'Add <b>' + needL + ' more 500g</b> ' + (needL === 1 ? 'pack' : 'packs') + ' to get 5% off.'
+        : 'Add <b>' + needS + ' more 200g</b> ' + (needS === 1 ? 'pack' : 'packs') + ' to get 5% off.';
+      document.getElementById('bs-promo-fill').style.width = Math.round(Math.max(progL, progS) * 100) + '%';
+    }
+    const ready = n > 0;
+    bsSend.classList.toggle('is-disabled', !ready);
+    bsSend.setAttribute('aria-disabled', String(!ready));
+    bsSend.href = ready ? WA + '?text=' + encodeURIComponent(buildMessage()) : '#build';
+    const packsLabel = n + (n === 1 ? ' pack' : ' packs');
+    ctaDefaults.forEach(d => {
+      const badge = d.el.querySelector('.cart-count');
+      badge.hidden = !ready;
+      badge.textContent = n;
+      d.el.classList.toggle('has-cart', ready);
+      if (ready) {
+        d.el.href = '#build-summary';
+        d.el.removeAttribute('target');
+        d.el.setAttribute('aria-label', 'Review your order, ' + packsLabel);
+        d.el.setAttribute('title', 'Review your order (' + packsLabel + ')');
+      } else {
+        d.el.href = d.href;
+        d.el.target = '_blank';
+        if (d.label) d.el.setAttribute('aria-label', d.label); else d.el.removeAttribute('aria-label');
+        if (d.title) d.el.setAttribute('title', d.title); else d.el.removeAttribute('title');
+      }
+    });
+    navLong.textContent = ready ? 'Review Order' : 'Order via WhatsApp';
+    if (ready) {
+      barOrderLabel.textContent = 'Review order (' + n + ')';
+      barOrder.href = '#build-summary';
+      barOrder.removeAttribute('target');
+    } else {
+      barOrderLabel.textContent = 'Order via WhatsApp';
+      barOrder.href = BAR_DEFAULT_HREF;
+      barOrder.target = '_blank';
+    }
+  }
+
+  pickList.addEventListener('click', e => {
+    const btn = e.target.closest('.step-btn');
+    if (!btn) return;
+    const st = btn.closest('.stepper');
+    const k = keyOf(st.dataset.id, st.dataset.size);
+    const q = Math.max(0, Math.min(MAX_QTY, qtyOf(st.dataset.id, st.dataset.size) + Number(btn.dataset.d)));
+    if (q) cart[k] = q; else delete cart[k];
+    save(); renderOrder();
+    if (!q) st.querySelector('.step-plus').focus();
+    const n = totalPacks();
+    bsLive.textContent = n ? n + (n === 1 ? ' pack' : ' packs') + ' in your order' + (hasDiscount() ? ', 5% discount applied' : '') : 'Your order is empty';
+  });
+  bsClear.addEventListener('click', () => { cart = {}; save(); renderOrder(); bsLive.textContent = 'Order cleared'; });
+  bsName.addEventListener('input', () => { if (bsName.value.trim()) { bsErr.hidden = true; bsName.removeAttribute('aria-invalid'); } save(); renderOrder(); });
+  bsSend.addEventListener('click', e => {
+    if (!totalPacks()) {
+      e.preventDefault();
+      bsLive.textContent = 'Add at least one pack first';
+      document.getElementById('pick-' + ORDER[0]).querySelector('.step-btn[data-d="1"]').focus();
+      return;
+    }
+    if (!bsName.value.trim()) {
+      e.preventDefault();
+      bsErr.hidden = false;
+      bsName.setAttribute('aria-invalid', 'true');
+      bsName.focus();
+    }
+  });
+
+  /* From a recipe dialog: jump to that recipe's row in the order builder */
+  document.getElementById('modal-pick').addEventListener('click', () => {
+    const row = document.getElementById('pick-' + currentId);
+    if (!row) return;
+    dlg.addEventListener('close', () => {
+      row.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      row.classList.remove('flash'); void row.offsetWidth; row.classList.add('flash');
+      setTimeout(() => row.querySelector('.stepper[data-size="500g"] .step-btn[data-d="1"]').focus({ preventScroll: true }), reduced ? 0 : 450);
+    }, { once: true });
+    closeModal();
+  });
+
+  renderOrder();
+
   /* ── Nav: scrolled state, progress bar, scrollspy ── */
   const navEl = document.getElementById('site-nav');
   const progressEl = document.getElementById('scroll-progress');
@@ -832,7 +1176,7 @@
       es.forEach(e => e.isIntersecting ? ends.add(e.target) : ends.delete(e.target));
       state.endVisible = ends.size > 0; setCta();
     });
-    [document.querySelector('#order .order-cta'), document.querySelector('.footer')].forEach(el => el && endIo.observe(el));
+    [document.querySelector('#order .order-cta'), document.getElementById('build-summary'), document.querySelector('.footer')].forEach(el => el && endIo.observe(el));
   }
 
   /* ── Store tabs (Giowo Pets / Tintin's Mansion) ── */
