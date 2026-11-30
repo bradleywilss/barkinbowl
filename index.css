@@ -448,10 +448,6 @@ picture{display:contents}
 .card-hint{display:inline-flex;align-items:center;gap:10px;font:700 14px/1.2 var(--font-body);color:var(--forest)}
 .arr-circle{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--forest);color:var(--on-dark);transition:transform var(--dur-2) var(--ease)}
 .arr-circle svg{width:16px;height:16px}
-.card-wa{position:relative;z-index:2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none;
-  background:var(--wa-green);color:var(--text);box-shadow:var(--sh-wa);transition:transform var(--dur-1) var(--ease),filter var(--dur-1)}
-.card-wa svg{width:20px;height:20px}
-.card-wa:hover{transform:translateY(-2px);filter:brightness(1.04)}
 @media (hover:hover){ .recipe-card:hover .arr-circle{transform:translateX(4px)} }
 @media (max-width:399.98px){
   .recipe-track{grid-auto-columns:88%}
@@ -597,6 +593,68 @@ html:not(.js) .recipe-chips,html:not(.js) .recipe-dots,html:not(.js) .recipe-ctr
 }
 @keyframes rd-in{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
 
+/* ── 3b · New on the Menu (Lamb & Pork) ── */
+.new-banner{display:flex;align-items:center;gap:12px;margin:-8px 0 24px;padding:10px 12px 10px 10px;border-radius:var(--r-pill);background:var(--surface);
+  box-shadow:var(--sh-1);border:1px solid var(--line);text-decoration:none;color:var(--forest);transition:box-shadow var(--dur-2) var(--ease),transform var(--dur-2) var(--ease)}
+.new-banner-text{flex:1;min-width:0;font:600 .9375rem/1.3 var(--font-body)}
+.new-banner-sub{display:none;font-weight:400;color:var(--text-2)}
+.new-banner .arr-circle{flex:none}
+@media (hover:hover){ .new-banner:hover{box-shadow:var(--sh-2);transform:translateY(-2px)} .new-banner:hover .arr-circle{transform:translateX(4px)} }
+@media (min-width:600px){ .new-banner{display:inline-flex;max-width:100%;padding-right:10px} .new-banner-sub{display:inline} }
+:root{ --acc-lamb:#8f2338; --acc-pork:#d4827e; }
+.new-menu{background-color:var(--honey-tint);background-image:var(--grain)}
+.new-grid{display:grid;gap:28px}
+.new-head{margin-bottom:0}
+.new-photo{position:relative;overflow:hidden;border-radius:var(--r-lg);background:var(--cream-deep);box-shadow:var(--sh-2)}
+.new-photo img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.new-pill{position:absolute;top:16px;left:16px}
+.new-list{display:grid;gap:16px}
+.new-card{display:grid;grid-template-columns:88px minmax(0,1fr);grid-template-areas:"thumb top" "desc desc" "ings ings" "mac mac" "foot foot";
+  gap:14px 16px;align-items:center;padding:20px 18px 16px}
+.new-card::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--acc);pointer-events:none}
+.new-thumb{grid-area:thumb;align-self:start;aspect-ratio:1;border-radius:var(--r-sm);overflow:hidden;background:color-mix(in srgb,var(--acc) 10%,var(--surface))}
+.new-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease)}
+@media (hover:hover){ .new-card:hover .new-thumb img{transform:scale(1.05)} .new-card:hover .arr-circle{transform:translateX(4px)} }
+.new-top{grid-area:top;display:flex;flex-direction:column;gap:8px;min-width:0}
+.new-top .card-name{margin-top:0}
+.new-top .card-variant{margin-top:0}
+.new-desc{grid-area:desc}
+.new-ings{grid-area:ings;display:flex;flex-wrap:wrap;gap:6px}
+.new-ings li{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:var(--r-pill);background:var(--cream);border:1px solid var(--line);
+  font:600 13px/1 var(--font-body);color:var(--forest);white-space:nowrap}
+.new-ings li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none}
+.new-macros{grid-area:mac;margin-top:0}
+.new-foot{grid-area:foot;margin-top:0}
+.new-card:has(.card-open:focus-visible){outline:3px solid var(--forest);outline-offset:3px}
+@media (min-width:480px){
+  .new-card{grid-template-columns:120px minmax(0,1fr);padding:22px 22px 18px 24px}
+}
+@media (min-width:768px) and (max-width:1023.98px){
+  .new-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  .new-head,.new-list{grid-column:1/-1}
+  .new-photo{grid-column:1/-1;max-width:none}
+  .new-photo img{aspect-ratio:16/10;object-position:50% 62%}
+  .new-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .new-card{grid-template-columns:96px minmax(0,1fr)}
+}
+@media (min-width:1024px){
+  .new-grid{grid-template-columns:minmax(0,.82fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:clamp(40px,5vw,72px);row-gap:32px;align-items:start}
+  .new-photo{grid-column:1;grid-row:1/3;position:sticky;top:calc(var(--nav-h) + 24px)}
+  .new-head{grid-column:2;grid-row:1}
+  .new-list{grid-column:2;grid-row:2;gap:20px}
+  .new-card{grid-template-columns:132px minmax(0,1fr);grid-template-areas:"thumb top" "thumb desc" "ings ings" "mac mac" "foot foot";align-items:start;padding:24px 26px 18px 28px}
+  .new-desc{margin-top:-4px}
+}
+
+/* Recipe dialog: nutrition facts (Lamb & Pork) */
+.modal-nutrition{margin-top:28px}
+.rd-h-note{margin-left:6px;font:500 12px/1 var(--font-body);letter-spacing:.02em;color:var(--muted-ink)}
+.nutri-table{display:grid;grid-template-columns:1fr;column-gap:28px;border-bottom:1px solid var(--line)}
+.nutri-table > div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:var(--fs-sm)}
+.nutri-table dt{color:var(--text-2)}
+.nutri-table dd{font-weight:700;color:var(--forest);white-space:nowrap}
+@media (min-width:480px){ .nutri-table{grid-template-columns:1fr 1fr} }
+
 /* ── 4 · Fresh, For Real ── */
 .fresh{background-color:var(--sage-tint);background-image:var(--grain)}
 .fresh-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px}
@@ -665,6 +723,167 @@ html:not(.js) .recipe-chips,html:not(.js) .recipe-dots,html:not(.js) .recipe-ctr
   .order-cta{margin-left:84px}
   .order-photo img{border-radius:var(--r-lg)}
   .order-photo{align-self:end}
+}
+
+/* ── 6a · Build your order ── */
+/* Pack-count badge on the top-right nav button and the desktop WhatsApp float */
+.cart-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:var(--r-pill);
+  background:var(--forest);color:var(--on-dark);font:700 .75rem/1 var(--font-body)}
+.cart-count[hidden]{display:none}
+.wa-float .cart-count{position:absolute;top:-4px;right:-4px;box-shadow:0 0 0 2px var(--surface)}
+@media (prefers-reduced-motion:no-preference){ .has-cart .cart-count{animation:count-pop 320ms var(--ease)} }
+@keyframes count-pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:none}}
+.build{background-color:var(--sage-tint);background-image:var(--grain)}
+.build + .stores{padding-top:var(--section-y)}
+.build-grid{display:grid;gap:24px;align-items:start}
+.pick-list{display:grid;gap:12px}
+.pick-row{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);grid-template-areas:"thumb info" "steps steps";gap:14px;align-items:center;
+  padding:14px;border-radius:var(--r-md);background:var(--surface);box-shadow:var(--sh-1);border:1.5px solid transparent;
+  transition:border-color var(--dur-2) var(--ease),box-shadow var(--dur-2) var(--ease)}
+.pick-row.is-picked{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.pick-row:focus{outline:none}
+@media (prefers-reduced-motion:no-preference){ .pick-row.flash{animation:pick-flash 1.4s var(--ease)} }
+@keyframes pick-flash{0%,40%{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 45%,transparent),var(--sh-2)}100%{box-shadow:var(--sh-1)}}
+.pick-thumb{grid-area:thumb;width:56px;height:56px;border-radius:var(--r-sm);object-fit:cover;background:color-mix(in srgb,var(--acc) 12%,var(--surface))}
+.pick-info{grid-area:info;min-width:0}
+.pick-name{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;font-size:1.1875rem;line-height:1.2;letter-spacing:-.01em}
+.pick-name .tag{height:22px;font-size:.625rem}
+.pick-variant{margin-top:4px;display:flex;align-items:flex-start;gap:7px;font:700 .6875rem/1.35 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--brown-ink)}
+.pick-variant::before{content:"";width:7px;height:7px;margin-top:.3em;border-radius:50%;background:var(--acc);flex:none}
+/* Pack-size tiles: price first, then a single "Add" button that turns into − qty + */
+.pick-steppers{grid-area:steps;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0;min-height:62px;padding:10px 10px 10px 16px;
+  border-radius:var(--r-sm);background:var(--cream);border:1px solid var(--line);
+  transition:background-color var(--dur-2) var(--ease),border-color var(--dur-2) var(--ease)}
+.stepper.has-qty{background:color-mix(in srgb,var(--acc) 10%,var(--surface));border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.stepper-size{display:grid;gap:5px;min-width:0}
+.size-label{font:700 .6875rem/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted-ink)}
+.size-price{font:600 1.0625rem/1 var(--font-display);color:var(--forest);white-space:nowrap}
+.qty{flex:none;display:flex;align-items:center;width:108px;height:40px;padding:2px;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.step-btn{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;border:0;background:transparent;color:var(--forest);cursor:pointer;
+  transition:background-color var(--dur-1),color var(--dur-1),transform var(--dur-1) var(--ease),opacity var(--dur-1)}
+.step-btn svg{width:16px;height:16px}
+.step-minus:hover{background:var(--forest-tint)}
+.step-plus{background:var(--forest);color:var(--on-dark)}
+.step-btn:active:not(:disabled){transform:scale(.92)}
+.step-btn:disabled{opacity:.35;cursor:default}
+.step-qty{flex:1;text-align:center;font:600 1.125rem/1 var(--font-display);color:var(--forest)}
+.step-add{display:none}
+/* Nothing picked yet: one outlined "+ Add" button fills the control */
+.stepper:not(.has-qty) .qty{padding:0;background:none;box-shadow:none}
+.stepper:not(.has-qty) .step-minus,.stepper:not(.has-qty) .step-qty{display:none}
+.stepper:not(.has-qty) .step-plus{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;height:40px;border-radius:var(--r-pill);
+  background:var(--surface);color:var(--forest);box-shadow:inset 0 0 0 1.5px var(--forest);font:700 .875rem/1 var(--font-body)}
+.stepper:not(.has-qty) .step-plus:hover{background:var(--forest);color:var(--on-dark)}
+.stepper:not(.has-qty) .step-add{display:inline}
+
+/* Row layout: name on top, the two pack tiles side by side below */
+.pick-row{grid-template-columns:48px minmax(0,1fr);grid-template-areas:"thumb info" "steps steps";gap:12px 14px;padding:14px}
+.pick-thumb{width:48px;height:48px}
+@media (min-width:768px){
+  .pick-row{grid-template-columns:56px minmax(0,1fr);padding:16px 18px}
+  .pick-thumb{width:56px;height:56px}
+}
+/* Phones: price above a full-width control inside each tile */
+@media (max-width:599.98px){
+  .pick-list{gap:10px}
+  .pick-row{grid-template-columns:40px minmax(0,1fr);gap:10px 12px;padding:12px}
+  .pick-thumb{width:40px;height:40px;border-radius:10px}
+  .pick-variant{display:none}
+  .pick-info{align-self:center}
+  .pick-name{font-size:1.0625rem;line-height:1.2}
+  .pick-steppers{gap:8px}
+  .stepper{flex-direction:column;align-items:stretch;gap:10px;min-height:0;padding:12px}
+  .stepper-size{gap:4px}
+  .size-label{font-size:.625rem}
+  .size-price{font-size:1rem}
+  .qty{width:auto}
+  .step-btn{width:40px;height:40px}
+  .qty{height:44px}
+  .stepper:not(.has-qty) .step-plus{height:44px}
+}
+.pick-noscript{padding:16px;border-radius:var(--r-md);background:var(--surface)}
+
+.build-summary{padding:22px 20px 20px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:calc(var(--nav-h) + 16px)}
+.bs-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.bs-title{font-size:var(--fs-h3);line-height:1.15;letter-spacing:-.02em}
+.bs-clear{min-height:44px;padding:0 4px;border:0;background:none;font:600 .875rem/1 var(--font-body);color:var(--brown-ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.bs-empty{font-size:var(--fs-sm);color:var(--muted-ink);padding:14px 0;border-block:1px dashed var(--line-strong)}
+.bs-lines{display:grid;border-top:1px solid var(--line)}
+.bs-lines:empty{display:none}
+.bs-lines li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:var(--fs-sm)}
+.bs-item{display:flex;align-items:baseline;gap:8px;min-width:0;font-weight:600;color:var(--forest)}
+.bs-item::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);flex:none;transform:translateY(-1px)}
+.bs-size{font-weight:500;color:var(--muted-ink)}
+.bs-qty{font:600 1rem/1 var(--font-display);color:var(--forest);white-space:nowrap}
+.bs-total{font:700 var(--fs-eyebrow)/1.2 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--brown-ink);text-align:right}
+.bs-field{display:grid;gap:6px;margin-top:4px}
+.bs-field label{font:700 .8125rem/1.2 var(--font-body);color:var(--forest)}
+.bs-field input{height:50px;padding:0 16px;border-radius:var(--r-sm);border:1.5px solid var(--line-strong);background:var(--cream);font-size:1rem;color:var(--text);
+  transition:border-color var(--dur-1),background-color var(--dur-1)}
+.bs-field input::placeholder{color:var(--muted)}
+.bs-field input:focus{outline:none;border-color:var(--forest);background:var(--surface)}
+.bs-field input[aria-invalid="true"]{border-color:#b3412e}
+.bs-err{font-size:.8125rem;line-height:1.4;color:#a23a28}
+.bs-send.is-disabled{opacity:.45;box-shadow:none;cursor:not-allowed;transform:none;filter:none}
+.bs-note{font-size:.8125rem;line-height:1.5;color:var(--muted-ink);text-align:center}
+
+@media (min-width:1024px){
+  .build-grid{grid-template-columns:minmax(0,1fr) 360px;gap:32px}
+  .build-summary{position:sticky;top:calc(var(--nav-h) + 24px);padding:26px 24px 22px}
+}
+
+/* Recipe dialog: "Add to my order" beside the WhatsApp button */
+.rd-cta{display:flex;gap:10px}
+.rd-cta .btn{flex:1;min-width:0;padding:0 14px;white-space:normal;text-align:center;line-height:1.15}
+.rd-cta .rd-pick{background:var(--surface)}
+.rd-cta .btn-wa{flex:1.15}
+@media (max-width:379.98px){ .rd-cta .btn{font-size:.875rem;gap:6px} .rd-cta .btn svg{width:16px;height:16px} }
+
+/* Prices */
+.rd-price{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.rd-price span{display:inline-flex;align-items:baseline;gap:4px;padding:7px 12px;border-radius:var(--r-pill);background:var(--cream-deep);font-size:.8125rem;color:var(--muted-ink)}
+.rd-price b{font:600 1rem/1 var(--font-display);color:var(--forest)}
+.bs-q{font-weight:700;color:var(--brown-ink)}
+.bs-total{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:2px;text-transform:none;letter-spacing:0;text-align:left}
+.bs-total span{font:700 var(--fs-eyebrow)/1.2 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--brown-ink)}
+.bs-total b{font:600 1.5rem/1 var(--font-display);color:var(--forest);letter-spacing:-.01em}
+.bs-deliv{margin-top:-8px;text-align:right;font-size:.75rem;line-height:1.4;color:var(--muted-ink)}
+.bs-deliv span{font-weight:700}
+
+
+/* Bulk discount */
+.promo-pill{display:flex;align-items:center;gap:12px;margin:-12px 0 24px;padding:10px 16px 10px 10px;border-radius:var(--r-md);background:var(--surface);border:1px dashed var(--honey);
+  font-size:var(--fs-sm);line-height:1.45;color:var(--text-2);max-width:720px}
+.promo-pill b{color:var(--forest)}
+.promo-badge{flex:none;display:grid;place-items:center;min-width:64px;height:44px;padding:0 10px;border-radius:var(--r-sm);background:var(--honey);color:var(--text);
+  font:700 .8125rem/1 var(--font-body);letter-spacing:.04em;text-transform:uppercase}
+.bs-promo{display:grid;gap:8px;padding:12px 14px;border-radius:var(--r-sm);background:var(--honey-tint)}
+.bs-promo-text{font-size:.875rem;line-height:1.4;color:var(--text-2)}
+.bs-promo-text b{color:var(--forest)}
+.bs-promo-bar{height:6px;border-radius:3px;background:rgba(31,74,58,.1);overflow:hidden}
+.bs-promo-bar span{display:block;height:100%;width:0;border-radius:inherit;background:var(--honey);transition:width var(--dur-3) var(--ease)}
+.bs-promo.is-unlocked{background:var(--leaf-tint)}
+.bs-promo.is-unlocked .bs-promo-bar span{background:var(--leaf)}
+.bs-break{display:grid;gap:6px}
+.bs-break > div{display:flex;justify-content:space-between;gap:12px;font-size:.875rem;color:var(--text-2)}
+.bs-break dd{font-weight:600;color:var(--forest)}
+.bs-disc dt,.bs-disc dd{color:var(--leaf)!important;font-weight:700}
+
+/* ── Mobile: lighter page (phones only; tablet/desktop unchanged) ── */
+@media (max-width:599.98px){
+  /* Menu cards: shorter blurb (full text lives in the recipe pop-up) */
+  .recipe-card .card-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* New recipes: drop the big duo photo and the blurb; cards already show photo, ingredients and price */
+  .new-photo{display:none}
+  .new-desc{display:none}
+  .new-grid{gap:22px}
+  /* Fresh section: keep the main photo only */
+  .fresh-grid figure:not(.fig-main){display:none}
+  /* How to order: steps + button are enough */
+  .order-photo{display:none}
+  /* Order builder: compact rows */
+  .build-summary{padding:20px 16px 18px}
 }
 
 /* ── 6b · Find us in store ── */
