@@ -725,6 +725,10 @@ html:not(.js) .recipe-chips,html:not(.js) .recipe-dots,html:not(.js) .recipe-ctr
   .order-photo{align-self:end}
 }
 
+/* Mobile bottom bar: "See Our Menu" + "Build Your Order" (count badge once packs are added) */
+.order-bar .btn-forest{flex:1.6}
+.order-bar .btn-forest:hover{transform:none}
+.order-bar .cart-count{background:var(--honey);color:var(--text)}
 /* ── 6a · Build your order ── */
 /* Pack-count badge on the top-right nav button and the desktop WhatsApp float */
 .cart-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:var(--r-pill);
@@ -885,6 +889,127 @@ html:not(.js) .recipe-chips,html:not(.js) .recipe-dots,html:not(.js) .recipe-ctr
   /* Order builder: compact rows */
   .build-summary{padding:20px 16px 18px}
 }
+
+/* ── 6a+ · Barkfam membership ── */
+.bf-card{position:relative;overflow:hidden;display:grid;gap:32px;padding:clamp(24px,4.5vw,56px);border-radius:var(--r-xl);
+  background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--honey) 32%,var(--honey-tint)) 0%,var(--honey-tint) 55%),var(--honey-tint);
+  border:1px solid color-mix(in srgb,var(--honey) 35%,transparent)}
+.bf-intro{display:grid;gap:14px;align-content:start}
+.bf-perks{display:grid;gap:16px;margin-top:8px}
+.bf-perks li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.bf-h{font-size:1.125rem;line-height:1.25;letter-spacing:-.01em}
+.bf-perks p{margin-top:4px;font-size:var(--fs-sm);line-height:1.55;color:var(--text-2)}
+.bf-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--surface);color:var(--brown);flex:none}
+.bf-ico svg{width:22px;height:22px}
+.bf-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:10px}
+.bf-actions .btn{flex:none}
+
+/* Member card visual: the Barkfam Greencard (sized off its own width via container units) */
+.bf-visual{position:relative;justify-self:center;width:min(100%,460px);margin:14px 0 22px;container-type:inline-size}
+.gc{position:relative;aspect-ratio:1.62;border-radius:4.5cqw;padding:3cqw;background:#24402F;background:linear-gradient(160deg,#2B4A37,#203A2A);
+  box-shadow:var(--sh-3);transform:rotate(-3deg);color:#fff}
+.gc::before{content:"";position:absolute;inset:3cqw;border:.5cqw dashed rgba(169,184,141,.6);border-radius:3cqw;pointer-events:none}
+.gc-title{display:flex;align-items:center;justify-content:center;gap:2.4cqw;padding-top:4cqw;font:800 5.6cqw/1 var(--font-body);letter-spacing:.02em;text-transform:uppercase}
+.gc-title svg{width:8cqw;height:8cqw;color:#fff;margin-top:-1.5cqw}
+.gc-body{display:grid;grid-template-columns:36% 1fr;grid-template-areas:"side fields" "side hooman" "side since";column-gap:4cqw;padding:3.6cqw 6cqw 0 5cqw}
+.gc-side{grid-area:side;display:flex;flex-direction:column;align-items:center;gap:1.6cqw}
+.gc-photo{width:26cqw;height:26cqw;border-radius:50%;object-fit:cover;border:1.2cqw solid #E2903A;background:#fff}
+.gc-paws{display:flex;gap:5cqw;margin-top:1cqw}
+.gc-paws svg{width:5.6cqw;height:5.6cqw;color:#fff}
+.gc-tier{width:100%;padding-top:1cqw;border-top:.4cqw solid rgba(255,255,255,.85);text-align:center;font:500 2.6cqw/1.2 var(--font-body)}
+.gc-fields{grid-area:fields;display:grid;gap:2.2cqw;align-content:start;padding-top:1cqw}
+.gc-fields > div{display:grid;grid-template-columns:18cqw 1fr;align-items:baseline;gap:1.5cqw}
+.gc-fields dt{font:800 3.3cqw/1 var(--font-body);text-transform:uppercase;letter-spacing:.02em}
+.gc-hand{font:400 6cqw/1 'Gochi Hand',var(--font-display);letter-spacing:.02em;white-space:nowrap}
+.gc-hand--sm{font-size:4.4cqw}
+.gc-hooman{grid-area:hooman;align-self:end;font:400 2.7cqw/1 var(--font-body);color:rgba(255,255,255,.9);padding-top:3cqw}
+.gc-since{grid-area:since;justify-self:end;display:grid;justify-items:center;gap:.8cqw;margin-top:-6cqw}
+.gc-since small{font:400 2.8cqw/1 var(--font-body)}
+.gc-since b{font:800 5.4cqw/1 var(--font-body)}
+.gc-coin{position:absolute;z-index:2;display:grid;place-items:center;width:17cqw;height:17cqw;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#F6D768,#E9C247 60%,#D9AE36);box-shadow:inset 0 0 0 1.6cqw rgba(214,160,74,.45),0 10px 22px -10px rgba(120,80,20,.55);color:#D6A04A}
+.gc-coin svg{width:8.5cqw;height:8.5cqw}
+.gc-coin--a{right:-7cqw;top:-11cqw;width:15cqw;height:15cqw}
+.gc-coin--b{left:-4cqw;bottom:-7cqw;width:15cqw;height:15cqw}
+@media (prefers-reduced-motion:no-preference){
+  .gc-coin--a{animation:bf-bob 5s var(--ease) infinite}
+  .gc-coin--b{animation:bf-bob 5s var(--ease) 1.4s infinite}
+}
+@keyframes bf-bob{0%,100%{translate:0 0}50%{translate:0 -6px}}
+
+/* Rewards: Barkpoint vouchers (notched tickets with a coin stub) */
+.bf-rewards{display:grid;gap:22px;padding-top:32px;border-top:1.5px dashed color-mix(in srgb,var(--honey) 55%,transparent)}
+.bf-rewards-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px}
+.bf-rewards-h{display:flex;align-items:center;gap:12px;font-size:clamp(1.375rem,1.2rem + .8vw,1.75rem);line-height:1.15;letter-spacing:-.02em}
+.bf-rewards-note{font:400 1.25rem/1.2 'Gochi Hand',var(--font-display);color:var(--brown);transform:rotate(-2deg)}
+.bf-rewards-note::before{content:"+ "}
+.bf-coin{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:50%;color:#9A6A1E;
+  background:radial-gradient(circle at 35% 30%,#F8DC74,#ECC64C 58%,#D9AE36);
+  box-shadow:inset 0 0 0 4px rgba(214,160,74,.55),inset 0 0 0 6px rgba(255,240,190,.45),0 6px 14px -6px rgba(110,70,10,.5)}
+.bf-coin svg{width:24px;height:24px}
+.bf-coin--sm{width:36px;height:36px;box-shadow:inset 0 0 0 3px rgba(214,160,74,.55),0 4px 10px -5px rgba(110,70,10,.5)}
+.bf-coin--sm svg{width:18px;height:18px}
+
+.bf-tickets{display:grid;gap:14px}
+.tk{--stub:88px;--notch:11px;--tk-bg:var(--surface);--tk-ink:var(--forest);--tk-sub:var(--muted-ink);--tk-hand:var(--brown);--tk-perf:rgba(31,74,58,.25);
+  position:relative;filter:drop-shadow(0 10px 14px rgba(31,74,58,.12)) drop-shadow(0 1px 1px rgba(31,74,58,.08));
+  transition:transform var(--dur-2) var(--ease)}
+.tk > *{position:relative;z-index:1}
+.tk::before{content:"";position:absolute;inset:0;border-radius:16px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--tk-bg) 88%,#000) 0 var(--stub),var(--tk-bg) var(--stub));
+  -webkit-mask:radial-gradient(circle var(--notch) at var(--stub) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--notch) at var(--stub) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle var(--notch) at var(--stub) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle var(--notch) at var(--stub) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.tk::after{content:"";position:absolute;left:calc(var(--stub) - 1px);top:calc(var(--notch) + 6px);bottom:calc(var(--notch) + 6px);border-left:2px dashed var(--tk-perf);z-index:1}
+.tk{display:grid;grid-template-columns:var(--stub) 1fr;align-items:center;min-height:104px}
+.tk-stub{display:grid;place-items:center}
+.tk-body{display:grid;gap:3px;padding:16px 20px 16px 22px}
+.tk-label{font:700 .625rem/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--tk-sub)}
+.tk-title{font:600 1.25rem/1.15 var(--font-display);letter-spacing:-.015em;color:var(--tk-ink)}
+.tk-hand{font:400 1.0625rem/1.1 'Gochi Hand',var(--font-display);color:var(--tk-hand);margin-top:2px}
+.tk--forest{--tk-bg:var(--forest);--tk-ink:var(--on-dark);--tk-sub:var(--sage);--tk-hand:var(--honey);--tk-perf:rgba(247,243,236,.3)}
+.tk--honey{--tk-bg:var(--honey);--tk-ink:var(--text);--tk-sub:rgba(26,46,37,.6);--tk-hand:var(--forest);--tk-perf:rgba(26,46,37,.3)}
+.tk--cream{--tk-bg:var(--surface)}
+.tk--sage{--tk-bg:var(--sage);--tk-ink:var(--forest-deep);--tk-sub:rgba(22,56,41,.6);--tk-hand:var(--forest-deep);--tk-perf:rgba(22,56,41,.3)}
+.tk:nth-child(odd){transform:rotate(-1deg)}
+.tk:nth-child(even){transform:rotate(.8deg)}
+@media (hover:hover){ .tk:hover{transform:rotate(0) translateY(-4px)} .tk:hover .bf-coin{transform:rotate(-12deg)} }
+.bf-coin{transition:transform var(--dur-2) var(--ease)}
+@media (min-width:768px){
+  .bf-tickets{grid-template-columns:1fr 1fr;gap:18px 22px}
+  .tk{--stub:104px;min-height:116px}
+  .tk .bf-coin{width:62px;height:62px}
+  .tk-title{font-size:1.375rem}
+}
+@media (min-width:1024px){
+  .bf-card{grid-template-columns:minmax(0,1fr) minmax(0,.95fr);column-gap:56px;row-gap:40px;align-items:center}
+  .bf-rewards{grid-column:1/-1}
+  .bf-visual{margin:0 0 0 auto}
+}
+@media (max-width:599.98px){
+  .bf-actions{justify-content:center}
+  .bf-actions .btn{width:100%}
+  .bf-perks li{grid-template-columns:40px 1fr;gap:12px}
+  .bf-perks .bf-ico{width:40px;height:40px}
+  .bf-rewards-head{flex-direction:column;align-items:flex-start;gap:8px}
+  .bf-rewards-h{font-size:1.3125rem}
+  .bf-rewards-note{font-size:1.0625rem}
+  .tk{--stub:72px;--notch:9px;min-height:88px}
+  .tk .bf-coin{width:46px;height:46px}
+  .tk .bf-coin svg{width:20px;height:20px}
+  .tk-body{padding:12px 14px 12px 18px;gap:2px}
+  .tk-title{font-size:1.0625rem}
+  .tk-hand{font-size:.9375rem}
+  .bf-tickets{gap:12px}
+}
+
+/* Break up Barkfam → Stores → Guide teaser: Stores gets its own band */
+.barkfam + .stores{padding-top:var(--section-y);background-color:var(--sage-tint);background-image:var(--grain)}
+.stores + .teaser{padding-top:var(--section-y)}
+
+/* Order box: Barkfam tick */
+.bs-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:.875rem;color:var(--forest);cursor:pointer}
+.bs-check input{width:20px;height:20px;accent-color:var(--forest);flex:none}
+.bs-check small{font-size:.8125rem;color:var(--muted-ink)}
 
 /* ── 6b · Find us in store ── */
 .stores{padding-top:0}
